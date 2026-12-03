@@ -32,6 +32,14 @@ inputs:
     description: "Upload Bit debug log as a GitHub Actions artifact"
     required: false
     default: 'false'
+  node-version:
+    description: "Node.js version to install on non-container runners"
+    required: false
+    default: '22.22'
+  skip-node-setup:
+    description: "Skip installing Node.js via actions/setup-node"
+    required: false
+    default: 'false'
   # Deprecated inputs
   docker:
     description: "(Deprecated) Use Docker Container to build components"
@@ -71,10 +79,10 @@ runs:
           echo "IS_CONTAINER=false" >> $GITHUB_ENV
         fi
     - name: Setup Node
-      if: env.IS_CONTAINER == 'false'
+      if: env.IS_CONTAINER == 'false' && inputs.skip-node-setup != 'true'
       uses: actions/setup-node@v4
       with:
-        node-version: '22.22'
+        node-version: ${{ inputs.node-version }}
 
     - name: Install pnpm
       if: inputs.cache == 'true'

@@ -31,6 +31,14 @@ This task installs **Bit CLI** in your CI Agent and executes `bit install` insid
 
 **Optional** Log bit CLI execution, options are: `[trace, debug, info, warn, error, fatal]`, Default `"info"`.
 
+### `node-version`
+
+**Optional** Node.js version to install on non-container runners (passed to `actions/setup-node`). Default `"22.22"`.
+
+### `skip-node-setup`
+
+**Optional** Skip installing Node.js via `actions/setup-node` (useful on self-hosted runners with a pre-installed Node.js). Default `"false"`.
+
 ## Example usage
 
 1. Create a new [secret variable](https://docs.github.com/en/actions/security-guides/encrypted-secrets) for `BIT_CONFIG_ACCESS_TOKEN`([docs](https://bit.dev/reference/ci/github-actions#generating-an-access-token)) and use it as an [environment variable](https://docs.github.com/en/actions/learn-github-actions/variables) in your GitHub Action.
