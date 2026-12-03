@@ -80,13 +80,13 @@ runs:
         fi
     - name: Setup Node
       if: env.IS_CONTAINER == 'false' && inputs.skip-node-setup != 'true'
-      uses: actions/setup-node@v7
+      uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
       with:
         node-version: ${{ inputs.node-version }}
 
     - name: Install pnpm
       if: inputs.cache == 'true'
-      uses: pnpm/action-setup@v6
+      uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       with:
         version: 8
         run_install: false
@@ -99,7 +99,7 @@ runs:
 
     - name: Setup pnpm cache
       if: inputs.cache == 'true'
-      uses: actions/cache@v6
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: ${{ env.STORE_PATH }}
         key: ${{ runner.os }}-pnpm-store-${{ hashFiles('**/pnpm-lock.yaml') }}
@@ -133,7 +133,7 @@ runs:
 
     - name: Upload Bit Log
       if: inputs.upload-bit-log == 'true'
-      uses: actions/upload-artifact@v7
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
       with:
         name: bit-debug-log-init
         path: ${{ steps.bit-log.outputs.path }}
