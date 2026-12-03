@@ -10,7 +10,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v7
       - name: Initialize Bit
-        uses: bit-tasks/init@v4
+        uses: bit-tasks/init@v2
         with:
           ws-dir: "test-data"
           # ripple: "true"
