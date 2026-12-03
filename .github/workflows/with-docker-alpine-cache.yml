@@ -9,7 +9,7 @@ jobs:
     timeout-minutes: 20
     steps:
       # - name: Checkout repository
-      #   uses: actions/checkout@v4
+      #   uses: actions/checkout@v7
 
       # Step to set a date-based cache key (daily refresh)
       - name: Set date environment variable for Docker cache
@@ -49,7 +49,7 @@ jobs:
       BIT_CONFIG_ACCESS_TOKEN: ${{ secrets.BIT_CONFIG_ACCESS_TOKEN }}
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Verify Node.js installation
         run: node -v
