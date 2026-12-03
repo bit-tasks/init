@@ -35,7 +35,7 @@ inputs:
   node-version:
     description: "Node.js version to install on non-container runners"
     required: false
-    default: '22.22'
+    default: '26.14.0'
   skip-node-setup:
     description: "Skip installing Node.js via actions/setup-node"
     required: false
@@ -80,13 +80,13 @@ runs:
         fi
     - name: Setup Node
       if: env.IS_CONTAINER == 'false' && inputs.skip-node-setup != 'true'
-      uses: actions/setup-node@v4
+      uses: actions/setup-node@v7
       with:
         node-version: ${{ inputs.node-version }}
 
     - name: Install pnpm
       if: inputs.cache == 'true'
-      uses: pnpm/action-setup@v3
+      uses: pnpm/action-setup@v6
       with:
         version: 8
         run_install: false
@@ -99,7 +99,7 @@ runs:
 
     - name: Setup pnpm cache
       if: inputs.cache == 'true'
-      uses: actions/cache@v4
+      uses: actions/cache@v6
       with:
         path: ${{ env.STORE_PATH }}
         key: ${{ runner.os }}-pnpm-store-${{ hashFiles('**/pnpm-lock.yaml') }}
@@ -133,7 +133,7 @@ runs:
 
     - name: Upload Bit Log
       if: inputs.upload-bit-log == 'true'
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       with:
         name: bit-debug-log-init
         path: ${{ steps.bit-log.outputs.path }}
