@@ -35,7 +35,7 @@ inputs:
   node-version:
     description: "Node.js version to install on non-container runners"
     required: false
-    default: '26.14.0'
+    default: '24.23.0'
   skip-node-setup:
     description: "Skip installing Node.js via actions/setup-node"
     required: false

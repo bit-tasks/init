@@ -33,7 +33,7 @@ This task installs **Bit CLI** in your CI Agent and executes `bit install` insid
 
 ### `node-version`
 
-**Optional** Node.js version to install on non-container runners (passed to `actions/setup-node`). Default `"26.14.0"` (in `v4`; `"22.22"` in `v3`).
+**Optional** Node.js version to install on non-container runners (passed to `actions/setup-node`). Default `"24.23.0"` (in `v4`; `"22.22"` in `v3`).
 
 ### `skip-node-setup`
 
