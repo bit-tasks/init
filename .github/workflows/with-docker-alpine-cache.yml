@@ -17,7 +17,7 @@ jobs:
 
       # Step to cache the Docker image layers using the daily cache key
       - name: Cache Docker layers
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: /tmp/.docker-cache
           key: ${{ runner.os }}-docker-${{ env.DOCKER_CACHE_DATE }}
